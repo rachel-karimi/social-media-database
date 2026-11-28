@@ -81,3 +81,9 @@ def test_query_executes(db,query,qid):
         assert rows[0][0] == 8
     if qid == 'Q16':
         assert rows[0][0] == 5
+
+def test_persian_unicode_support(db):
+    db.execute(
+        "SELECT content FROM posts WHERE post_id = 8"
+    )
+    assert db.fetchone()[0] == "تمرین طراحی پایگاه داده"
