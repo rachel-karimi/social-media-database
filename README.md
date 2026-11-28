@@ -324,9 +324,8 @@ Original academic project:
 
 ## License
 
-Public distribution and licensing are subject to
-the agreement of the project contributors.
-
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
 ---
 
 Originally developed in 2024.
