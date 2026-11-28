@@ -24,6 +24,12 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install -r requirements-dev.txt
 
+      - name: Execute all 20 SQL queries
+        run: |
+          docker compose exec -T mysql sh -c \
+            'MYSQL_PWD="$MYSQL_PASSWORD" mysql --user="$MYSQL_USER" --database="$MYSQL_DATABASE" --default-character-set=utf8mb4 --verbose' \
+            < sql/03-queries.sql
+
       - name: Run database tests
         run: python -m pytest -q
 
