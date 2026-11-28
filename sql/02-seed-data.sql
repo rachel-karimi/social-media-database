@@ -1,4 +1,7 @@
 -- Fictional data only; password_hash values are deliberately non-authentic placeholders.
+
+SET NAMES utf8mb4;
+
 USE social_media_db;
 START TRANSACTION;
 INSERT INTO users (user_id, full_name, bio, location) VALUES
@@ -59,3 +62,4 @@ INSERT INTO poll_stories (story_id,poll_options,poll_results) VALUES (4,'["Yes",
 INSERT INTO post_reports (report_id,reporter_id,reported_post_id,reason,status) VALUES (1,2,4,'Demo moderation report','pending'),(2,6,4,'Duplicate content example','reviewed'),(3,3,6,'Demo report','dismissed');
 INSERT INTO account_reports (report_id,reporter_id,reported_account_id,reason,status) VALUES (1,2,3,'Demo account report','pending'),(2,2,4,'Demo account report','reviewed'),(3,6,3,'Demo account report','pending');
 COMMIT;
+
